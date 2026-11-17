@@ -13,11 +13,12 @@ import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import frc.robot.LimelightHelpers.PoseEstimate;
+import frc.robot.util.VisionStdevCalc;
 
 public class Robot extends TimedRobot {
     private Command m_autonomousCommand;
-
-    private final RobotContainer m_robotContainer;
+    
+    public static final RobotContainer m_robotContainer = new RobotContainer();
 
     /* log and replay timestamp and joystick data */
     private final HootAutoReplay m_timeAndJoystickReplay = new HootAutoReplay()
@@ -28,16 +29,17 @@ public class Robot extends TimedRobot {
 
     private static boolean useVision = false;
 
+    private static VisionStdevCalc visionStdevCalc = new VisionStdevCalc();
+
     public Robot() {
-        m_robotContainer = new RobotContainer();
         m_robotContainer.drivetrain.setVisionMeasurementStdDevs(VecBuilder.fill(0.01, 0.01, 1000.0));
-        m_robotContainer.drivetrain.setStateStdDevs(VecBuilder.fill(0.0001, 0.0001, 1.0));
     }
 
     @Override
     public void robotPeriodic() {
         m_timeAndJoystickReplay.update();
         CommandScheduler.getInstance().run();
+        m_robotContainer.drivetrain.setVisionMeasurementStdDevs(visionStdevCalc.getStDevMatrix());
 
         if( useVision) {
             for (String limelight: limelightNames) {
