@@ -33,13 +33,14 @@ public class Robot extends TimedRobot {
 
     public Robot() {
         m_robotContainer.drivetrain.setVisionMeasurementStdDevs(VecBuilder.fill(0.01, 0.01, 1000.0));
+        m_robotContainer.drivetrain.setStateStdDevs(VecBuilder.fill(0.001,0.001,0.1));
     }
 
     @Override
     public void robotPeriodic() {
         m_timeAndJoystickReplay.update();
         CommandScheduler.getInstance().run();
-        m_robotContainer.drivetrain.setVisionMeasurementStdDevs(visionStdevCalc.getStDevMatrix());
+        //m_robotContainer.drivetrain.setVisionMeasurementStdDevs(visionStdevCalc.getStDevMatrix());
 
         if( useVision) {
             for (String limelight: limelightNames) {
