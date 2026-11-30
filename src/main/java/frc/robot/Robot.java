@@ -26,7 +26,7 @@ public class Robot extends TimedRobot {
 
     private static String[] limelightNames = new String[]{"limelight-fl", "limelight-fr", "limelight-rl", "limelight-rr"};
 
-    private static boolean useVision = false;
+    private static boolean useVision = true; // Set to true to enable vision-based pose estimation
 
     public Robot() {
         m_robotContainer = new RobotContainer();
@@ -52,7 +52,6 @@ public class Robot extends TimedRobot {
                 }
             }
         }
-        
     }
 
     @Override
