@@ -24,8 +24,8 @@ public class TunerConstants {
     // The steer motor uses any SwerveModule.SteerRequestType control request with the
     // output type specified by SwerveModuleConstants.SteerMotorClosedLoopOutput
     private static final Slot0Configs steerGains = new Slot0Configs()
-        .withKP(14.656).withKI(0).withKD(0.25626)
-        .withKS(0.25666).withKV(2.4446).withKA(0.069379)
+        .withKP(30).withKI(7.5).withKD(0.25626) // P: 14.656 D: 0.25626
+        .withKS(0.15666).withKA(0.069379) // V: 2.4446
         .withStaticFeedforwardSign(StaticFeedforwardSignValue.UseClosedLoopSign);
     // When using closed-loop control, the drive motor uses the control
     // output type specified by SwerveModuleConstants.DriveMotorClosedLoopOutput
