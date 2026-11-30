@@ -26,12 +26,12 @@ public class RobotContainer {
 
     /* Setting up bindings for necessary control of the swerve drive platform */
     private final SwerveRequest.FieldCentric drive = new SwerveRequest.FieldCentric()
-            .withDeadband(MaxSpeed * 0.1).withRotationalDeadband(MaxAngularRate * 0.1) // Add a 10% deadband
-            .withDriveRequestType(DriveRequestType.Velocity); // Use open-loop control for drive motors
+            .withDeadband(MaxSpeed * 0.01).withRotationalDeadband(MaxAngularRate * 0.1) // Add a 10% deadband
+            .withDriveRequestType(DriveRequestType.Velocity); // Use velocity control for drive motors
     private final SwerveRequest.SwerveDriveBrake brake = new SwerveRequest.SwerveDriveBrake();
     private final SwerveRequest.PointWheelsAt point = new SwerveRequest.PointWheelsAt();
     private final SwerveRequest.FieldCentricFacingAngle facingAngle = new SwerveRequest.FieldCentricFacingAngle()
-            .withDeadband(MaxAngularRate * 0.1).withRotationalDeadband(MaxAngularRate * 0.1)
+            .withDeadband(MaxAngularRate * 0.01).withRotationalDeadband(MaxAngularRate * 0.1)
             .withDriveRequestType(DriveRequestType.Velocity)
             .withHeadingPID(7, 0, 1);
 
@@ -44,7 +44,7 @@ public class RobotContainer {
     public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
 
     public RobotContainer() {
-        SmartDashboard.putData("Subsystems", pdh);
+        SmartDashboard.putData("Subsystems/PDH", pdh);
 
         configureBindings();
     }
@@ -74,8 +74,8 @@ public class RobotContainer {
         ));
 
         joystick.rightBumper().whileTrue(drivetrain.applyRequest(() ->
-            facingAngle.withVelocityX(joystick.getLeftY() * MaxSpeed)
-                .withVelocityY(joystick.getLeftX() * MaxSpeed)
+            facingAngle.withVelocityX(-joystick.getLeftY() * MaxSpeed)
+                .withVelocityY(-joystick.getLeftX() * MaxSpeed)
                 .withTargetDirection(Rotation2d.kZero)
         ));
 
@@ -100,12 +100,13 @@ public class RobotContainer {
             // facing away from our alliance station wall (0 deg).
             drivetrain.runOnce(() -> drivetrain.seedFieldCentric(Rotation2d.kZero)),
             // Then slowly drive forward (away from us) for 5 seconds.
-            drivetrain.applyRequest(() ->
-                drive.withVelocityX(0.5)
-                    .withVelocityY(0)
-                    .withRotationalRate(0)
-            )
-            .withTimeout(5.0),
+            drivetrain.applyRequest(() -> point.withModuleDirection(Rotation2d.kZero)),
+            // drivetrain.applyRequest(() ->
+            //     drive.withVelocityX(1.0)
+            //         .withVelocityY(0)
+            //         .withRotationalRate(0)
+            // )
+            // .withTimeout(5.0),
             // Finally idle for the rest of auton
             drivetrain.applyRequest(() -> idle)
         );
